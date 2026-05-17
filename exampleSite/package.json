@@ -1,0 +1,14 @@
+{
+  "name": "eleventy-unirate-example",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "@unirate/eleventy": "file:.."
+  }
+}

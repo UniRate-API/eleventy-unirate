@@ -1,0 +1,65 @@
+{
+  "name": "@unirate/eleventy",
+  "version": "0.1.0",
+  "description": "Eleventy plugin for UniRate — build-time currency exchange rate snapshots, currency/rate/convert shortcodes + filters, and runtime conversion helpers.",
+  "type": "module",
+  "license": "MIT",
+  "author": "UniRate (https://unirateapi.com)",
+  "homepage": "https://github.com/UniRate-API/eleventy-unirate#readme",
+  "bugs": "https://github.com/UniRate-API/eleventy-unirate/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UniRate-API/eleventy-unirate.git"
+  },
+  "keywords": [
+    "eleventy",
+    "eleventy-plugin",
+    "11ty",
+    "unirate",
+    "currency",
+    "exchange-rates",
+    "forex",
+    "money",
+    "fx"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@11ty/eleventy": ">=3.0.0"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

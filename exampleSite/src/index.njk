@@ -1,0 +1,28 @@
+---
+layout: false
+permalink: /index.html
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>eleventy-unirate example</title>
+  </head>
+  <body>
+    <h1>UniRate Eleventy plugin smoke test</h1>
+
+    <p id="sc-currency">shortcode currency 100 USD→EUR: {% currency 100, "USD", "EUR" %}</p>
+    <p id="sc-currency-code">shortcode currency 100 USD→EUR (code): {% currency 100, "USD", "EUR", { currencyDisplay: "code" } %}</p>
+    <p id="sc-rate">shortcode rate USD→EUR: {% rate "USD", "EUR" %}</p>
+    <p id="sc-rate-cross">shortcode rate EUR→GBP (precision 6): {% rate "EUR", "GBP", 6 %}</p>
+    <p id="sc-convert">shortcode convert 50 USD→GBP: {% convert 50, "USD", "GBP" %}</p>
+
+    <p id="f-currency">filter currency 100 USD→EUR: {{ 100 | currency("USD", "EUR") }}</p>
+    <p id="f-rate">filter rate USD→EUR: {{ "USD" | rate("EUR") }}</p>
+    <p id="f-convert">filter convert 50 USD→GBP: {{ 50 | convert("USD", "GBP") }}</p>
+
+    <p id="data-base">data base: {{ unirate.base }}</p>
+    <p id="data-eur">data EUR rate: {{ unirate.rates.EUR }}</p>
+    <p id="data-fetched">fetched at: {{ unirate.fetchedAt }}</p>
+  </body>
+</html>
